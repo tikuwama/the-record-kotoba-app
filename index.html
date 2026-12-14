@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="THE言葉編">
+
+<title>THE 記録 ～言葉編～</title>
+<style>
+:root{--bg:#f7f7f4;--paper:#fff;--ink:#252621;--muted:#85877f;--line:#e8e9e3;--accent:#52675b;--accent-soft:#edf1ed;--danger:#a64e48;--shadow:0 5px 20px rgba(35,40,32,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:0 auto;min-height:100dvh;padding:env(safe-area-inset-top) 18px calc(30px + env(safe-area-inset-bottom))}
+header{padding:26px 2px 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:.19em;color:var(--muted);margin-bottom:7px}
+h1{font-size:25px;letter-spacing:.045em;margin:0;font-weight:650}.subtitle{font-size:12px;color:var(--muted);letter-spacing:.12em;margin-top:6px}
+.count{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:4px}
+.toolbar{display:flex;gap:9px;margin:0 0 15px}
+.search{flex:1;position:relative}.search span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9b9d96;font-size:17px}
+.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:0 14px 0 39px;outline:none;font-size:14px}
+.search input:focus,.field input:focus,.field textarea:focus{border-color:#a9b6aa;box-shadow:0 0 0 3px rgba(82,103,91,.08)}
+.iconbtn{width:46px;height:46px;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:#62675f;font-size:19px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.tabs{display:flex;background:#eceee9;border-radius:10px;padding:3px;gap:2px}
+.tabs button{border:0;background:transparent;color:#777b73;border-radius:8px;padding:7px 12px;font-size:12px}
+.tabs button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}
+.right-controls{display:flex;align-items:center;gap:8px}
+select{border:1px solid var(--line);border-radius:9px;background:#fff;color:#666b63;padding:7px 8px;font-size:11px;max-width:112px}
+.favfilter{border:1px solid var(--line);background:#fff;color:#777b73;border-radius:9px;padding:7px 9px;font-size:11px}
+.favfilter.active{background:var(--accent-soft);border-color:#d5ded6;color:var(--accent)}
+.entries{display:grid;grid-template-columns:1fr;gap:10px}
+.entry{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px 17px 14px;box-shadow:var(--shadow);min-width:0}
+.entry-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.word{font-size:22px;line-height:1.35;font-weight:650;letter-spacing:.035em;overflow-wrap:anywhere}
+.reading{font-size:13px;color:#858980;margin-top:5px}
+.meaning{font-size:14px;line-height:1.75;margin-top:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{font-size:12px;line-height:1.7;color:#777b73;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.entry-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f1ed;margin-top:14px;padding-top:10px;color:#a0a299;font-size:10px}
+.entry-actions{display:flex;gap:13px}.textbtn{border:0;background:none;padding:3px 0;color:#777b73;font-size:11px}.textbtn.delete{color:var(--danger)}
+.star{border:0;background:none;color:#b5b7af;font-size:21px;line-height:1;padding:0 1px}.star.on{color:#bd9445}
+.list-view{gap:0;border-top:1px solid var(--line)}.list-view .entry{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:13px 5px;background:transparent}
+.list-view .word{font-size:17px}.list-view .meaning{font-size:12px;margin-top:6px;line-height:1.55}.list-view .reading{font-size:11px;margin-top:3px}.list-view .note{display:none}.list-view .entry-bottom{margin-top:8px;padding-top:7px}
+.empty{text-align:center;padding:64px 20px;color:#999d94}.empty .mark{font-family:Georgia,serif;font-size:28px;color:#c2c6bd;margin-bottom:14px}.empty strong{display:block;color:#646a61;font-size:14px;font-weight:550;margin-bottom:8px}.empty p{font-size:12px;line-height:1.8;margin:0}
+.addbar{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;margin:22px 0 16px;pointer-events:none}
+.addbtn{pointer-events:auto;border:0;border-radius:999px;background:#303b33;color:#fff;padding:14px 25px;box-shadow:0 7px 22px #25332830;font-size:13px;letter-spacing:.04em}
+footer{display:flex;justify-content:center;gap:20px;padding:3px 0 15px}footer button{border:0;background:none;color:#9a9d95;font-size:11px;padding:5px}
+.modal-back{position:fixed;inset:0;background:rgba(26,30,26,.35);display:none;align-items:flex-end;justify-content:center;z-index:5;padding:12px}
+.modal-back.show{display:flex}.modal{background:var(--bg);width:min(100%,560px);max-height:92dvh;overflow:auto;border-radius:22px 22px 17px 17px;padding:21px 19px calc(20px + env(safe-area-inset-bottom));box-shadow:0 12px 50px #0002}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:18px;margin:0;font-weight:650}.close{border:0;background:#e9ebe5;border-radius:50%;width:32px;height:32px;font-size:18px;color:#6e736b}
+.field{margin-bottom:14px}.field label{display:block;font-size:11px;color:#777c73;margin:0 0 7px 2px}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px;font-size:14px;outline:none;color:var(--ink)}.field textarea{resize:vertical;min-height:94px;line-height:1.65}
+.form-actions{display:flex;gap:9px;margin-top:19px}.primary,.secondary{flex:1;border-radius:11px;padding:13px;border:1px solid var(--line);font-size:13px}.primary{background:#303b33;color:#fff;border-color:#303b33}.secondary{background:#fff;color:#676d64}
+.toast{position:fixed;left:50%;bottom:calc(85px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;background:#303b33;color:white;padding:10px 16px;border-radius:20px;font-size:12px;transition:.2s;pointer-events:none;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){.app{padding-left:28px;padding-right:28px}.entries:not(.list-view){grid-template-columns:repeat(2,minmax(0,1fr))}.modal-back{align-items:center}.modal{border-radius:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div><div class="brand">THE RECORD</div><h1>THE 記録</h1><div class="subtitle">～ 言葉編 ～</div></div>
+ <div class="count" id="count">0 words</div>
+</header>
+<div class="toolbar">
+ <div class="search"><span>⌕</span><input id="search" type="search" placeholder="言葉・読み方・意味を検索" autocomplete="off"></div>
+ <button class="iconbtn" id="sortToggle" title="並び順">↕</button>
+</div>
+<div class="controls">
+ <div class="tabs"><button id="cardsTab" class="active">カード</button><button id="listTab">一覧</button></div>
+ <div class="right-controls"><button id="favFilter" class="favfilter">☆ お気に入り</button><select id="sort"><option value="new">新しい順</option><option value="old">古い順</option><option value="word">言葉順</option></select></div>
+</div>
+<main id="entries" class="entries"></main>
+<div class="addbar"><button class="addbtn" id="add">＋　新しい言葉を記録</button></div>
+<footer><button id="export">CSVを書き出す</button><button id="importBtn">CSVを読み込む</button><input id="file" type="file" accept=".csv,text/csv" hidden></footer>
+</div>
+<div class="modal-back" id="modalBack">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-head"><h2 id="modalTitle">新しい言葉</h2><button class="close" id="close" aria-label="閉じる">×</button></div>
+  <form id="form">
+   <div class="field"><label for="word">言葉 *</label><input id="word" required maxlength="100" placeholder="例：邂逅"></div>
+   <div class="field"><label for="reading">読み方</label><input id="reading" maxlength="100" placeholder="例：かいこう"></div>
+   <div class="field"><label for="meaning">意味</label><textarea id="meaning" maxlength="2000" placeholder="簡単な意味を記録"></textarea></div>
+   <div class="field"><label for="note">補足・例文（任意）</label><textarea id="note" maxlength="2000" placeholder="使い方や覚えておきたいこと"></textarea></div>
+   <div class="form-actions"><button type="button" class="secondary" id="cancel">キャンセル</button><button class="primary" type="submit">保存する</button></div>
+  </form>
+ </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=> {
+ const KEY='the-record-words-v1';
+ let items=[], editing=null, view='cards', onlyFav=false;
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const dateNow=()=>new Date().toISOString();
+ function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(v)?v:[]}catch(e){items=[]}}
+ function save(){localStorage.setItem(KEY,JSON.stringify(items))}
+ function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+ function render(){
+  const q=$('search').value.trim().toLocaleLowerCase();
+  let data=items.filter(x=>(!onlyFav||x.favorite)&&(!q||[x.word,x.reading,x.meaning,x.note].some(v=>(v||'').toLocaleLowerCase().includes(q))));
+  const mode=$('sort').value;
+  data.sort((a,b)=>mode==='old'?a.created-b.created:mode==='word'?a.word.localeCompare(b.word,'ja'):b.created-a.created);
+  $('count').textContent=`${items.length} words`;
+  $('favFilter').classList.toggle('active',onlyFav);$('favFilter').textContent=onlyFav?'★ お気に入り中':'☆ お気に入り';
+  $('cardsTab').classList.toggle('active',view==='cards');$('listTab').classList.toggle('active',view==='list');
+  const root=$('entries');root.className='entries'+(view==='list'?' list-view':'');
+  if(!data.length){root.innerHTML=`<div class="empty"><div class="mark">THE 記録</div><strong>${q||onlyFav?'該当する言葉がありません':'まだ言葉が登録されていません'}</strong><p>${q||onlyFav?'検索条件を変えてみてください。':'気になった言葉を、ここにひとつずつ残していきましょう。'}</p></div>`;return}
+  root.innerHTML=data.map(x=>`<article class="entry" data-id="${esc(x.id)}">
+   <div class="entry-top"><div><div class="word">${esc(x.word)}</div>${x.reading?`<div class="reading">${esc(x.reading)}</div>`:''}</div><button class="star ${x.favorite?'on':''}" data-action="star" title="お気に入り">${x.favorite?'★':'☆'}</button></div>
+   ${x.meaning?`<div class="meaning">${esc(x.meaning)}</div>`:''}${x.note?`<div class="note">${esc(x.note)}</div>`:''}
+   <div class="entry-bottom"><span>${new Date(x.created).toLocaleDateString('ja-JP')}</span><div class="entry-actions"><button class="textbtn" data-action="edit">編集</button><button class="textbtn delete" data-action="delete">削除</button></div></div>
+  </article>`).join('');
+ }
+ function openForm(item=null){editing=item?.id||null;$('modalTitle').textContent=item?'言葉を編集':'新しい言葉';$('word').value=item?.word||'';$('reading').value=item?.reading||'';$('meaning').value=item?.meaning||'';$('note').value=item?.note||'';$('modalBack').classList.add('show');setTimeout(()=>$('word').focus(),100)}
+ function closeForm(){$('modalBack').classList.remove('show');$('form').reset();editing=null}
+ $('add').onclick=()=>openForm();$('close').onclick=closeForm;$('cancel').onclick=closeForm;
+ $('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeForm()});
+ $('form').onsubmit=e=>{e.preventDefault();const word=$('word').value.trim();if(!word)return;const old=items.find(x=>x.id===editing);const obj={id:editing||String(Date.now())+'-'+Math.random().toString(36).slice(2,7),word,reading:$('reading').value.trim(),meaning:$('meaning').value.trim(),note:$('note').value.trim(),created:old?.created||Date.now(),updated:Date.now(),favorite:old?.favorite||false};if(old)items=items.map(x=>x.id===editing?obj:x);else items.push(obj);save();closeForm();render();toast(old?'内容を更新しました':'言葉を記録しました')};
+ $('entries').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const card=b.closest('[data-id]');const item=items.find(x=>x.id===card.dataset.id);if(!item)return;const action=b.dataset.action;if(action==='edit')openForm(item);if(action==='star'){item.favorite=!item.favorite;save();render()}if(action==='delete'&&confirm(`「${item.word}」を削除しますか？`)){items=items.filter(x=>x.id!==item.id);save();render();toast('削除しました')}});
+ $('search').addEventListener('input',render);$('sort').onchange=render;$('favFilter').onclick=()=>{onlyFav=!onlyFav;render()};$('cardsTab').onclick=()=>{view='cards';render()};$('listTab').onclick=()=>{view='list';render()};$('sortToggle').onclick=()=>{$('sort').focus()};
+ function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+ $('export').onclick=()=>{const rows=[['word','reading','meaning','note','created','favorite'],...items.map(x=>[x.word,x.reading,x.meaning,x.note,new Date(x.created).toISOString(),x.favorite?'1':'0'])];const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='THE記録_言葉編_backup_'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href);toast('CSVを書き出しました')};
+ $('importBtn').onclick=()=>$('file').click();
+ function parseCSV(text){let rows=[],row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c}else if(c==='"')quoted=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c}if(cell.length||row.length){row.push(cell.replace(/\r$/,''));rows.push(row)}return rows}
+ $('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const rows=parseCSV((await file.text()).replace(/^\ufeff/,''));if(rows.length<2)throw Error('データがありません');const head=rows[0].map(x=>x.trim());const required=['word','reading','meaning','note','created','favorite'];if(!required.every(x=>head.includes(x)))throw Error('このアプリのCSV形式ではありません');const imported=rows.slice(1).filter(r=>r.some(Boolean)).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]||'');return{id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),word:o.word,reading:o.reading,meaning:o.meaning,note:o.note,created:Date.parse(o.created)||Date.now(),updated:Date.now(),favorite:o.favorite==='1'}});if(!imported.length)throw Error('読み込めるデータがありません');if(!confirm(`${imported.length}件を読み込みます。現在のデータに追加しますか？`))return;const existing=new Set(items.map(x=>x.word+'|'+x.reading));let added=0;for(const x of imported){const k=x.word+'|'+x.reading;if(!existing.has(k)){items.push(x);existing.add(k);added++}}save();render();toast(`${added}件を追加しました`)}catch(err){alert('CSVを読み込めませんでした。\n'+err.message)}finally{$('file').value=''}};
+ load();render();
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+\n</body>
+</html>
